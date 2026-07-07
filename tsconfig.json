@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // === Type Safety (Maximum strictness — this is how pros write TS) ===
+    "strict": true,                        // Enables ALL strict checks below
+    "noUncheckedIndexedAccess": true,       // arr[0] might be undefined — forces you to check
+    "noImplicitReturns": true,              // Every code path must return a value
+    "noFallthroughCasesInSwitch": true,     // Prevents accidental switch fallthrough
+    "exactOptionalPropertyTypes": true,     // Distinguishes "missing" from "undefined"
+    "noPropertyAccessFromIndexSignature": true, // Forces bracket notation for dynamic keys
+
+    // === Module System ===
+    "module": "NodeNext",                   // Modern Node.js module resolution
+    "moduleResolution": "NodeNext",         // Matches the module setting
+    "esModuleInterop": true,                // Allows `import x from 'y'` for CommonJS modules
+
+    // === Output ===
+    "target": "ES2022",                     // Modern JS output — supports top-level await
+    "outDir": "./dist",                     // Compiled JS goes here, keeps source clean
+    "declaration": true,                    // Generate .d.ts files — essential for libraries
+    "sourceMap": true,                      // Maps compiled JS back to TS for debugging
+
+    // === Project ===
+    "rootDir": "./",
+    "skipLibCheck": true,                   // Speeds up compilation by skipping .d.ts checks
+    "forceConsistentCasingInFileNames": true // Prevents bugs on case-insensitive filesystems
+  },
+  "include": ["./**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
